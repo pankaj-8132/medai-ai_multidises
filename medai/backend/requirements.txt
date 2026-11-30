@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+opencv-python-headless
+pillow
+pytesseract

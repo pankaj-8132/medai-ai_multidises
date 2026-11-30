@@ -1,0 +1,175 @@
+{
+  "name": "diabetes",
+  "title": "Diabetes",
+  "best_model": "logreg",
+  "tuned_params": {
+    "C": 0.1
+  },
+  "comparison": {
+    "logreg": {
+      "cv_auc": 0.8479,
+      "cv_f1": 0.6955,
+      "cv_recall": 0.7523
+    },
+    "decision_tree": {
+      "cv_auc": 0.7639,
+      "cv_f1": 0.623,
+      "cv_recall": 0.7103
+    },
+    "random_forest": {
+      "cv_auc": 0.8226,
+      "cv_f1": 0.6475,
+      "cv_recall": 0.6822
+    },
+    "hist_gb": {
+      "cv_auc": 0.7966,
+      "cv_f1": 0.6222,
+      "cv_recall": 0.5888
+    },
+    "neural_net": {
+      "cv_auc": 0.7965,
+      "cv_f1": 0.6378,
+      "cv_recall": 0.5841
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.7468,
+    "precision": 0.5974,
+    "recall": 0.8519,
+    "specificity": 0.69,
+    "f1": 0.7023,
+    "roc_auc": 0.8272,
+    "pr_auc": 0.7049,
+    "brier": 0.1639,
+    "threshold": 0.26,
+    "confusion": [
+      [
+        69,
+        31
+      ],
+      [
+        8,
+        46
+      ]
+    ],
+    "brier_uncalibrated": 0.1699
+  },
+  "importance": {
+    "Glucose": 0.1651,
+    "BMI": 0.0398,
+    "Age": 0.0205,
+    "Pregnancies": 0.0128,
+    "DiabetesPedigreeFunction": 0.0066,
+    "BloodPressure": 0.0008,
+    "Insulin": 0.0002,
+    "SkinThickness": -0.0019
+  },
+  "fairness": [
+    {
+      "group": "age_group",
+      "value": "30-44",
+      "n": 40,
+      "accuracy": 0.825,
+      "recall": 0.962,
+      "fpr": 0.429,
+      "fnr": 0.038
+    },
+    {
+      "group": "age_group",
+      "value": "45-59",
+      "n": 20,
+      "accuracy": 0.7,
+      "recall": 1.0,
+      "fpr": 0.545,
+      "fnr": 0.0
+    },
+    {
+      "group": "age_group",
+      "value": "<30",
+      "n": 89,
+      "accuracy": 0.719,
+      "recall": 0.611,
+      "fpr": 0.254,
+      "fnr": 0.389
+    }
+  ],
+  "eda": {
+    "raw_shape": [
+      768,
+      9
+    ],
+    "clean_shape": [
+      768,
+      8
+    ],
+    "columns": [
+      "Pregnancies",
+      "Glucose",
+      "BloodPressure",
+      "SkinThickness",
+      "Insulin",
+      "BMI",
+      "DiabetesPedigreeFunction",
+      "Age"
+    ],
+    "dtypes": {
+      "Pregnancies": "int64",
+      "Glucose": "float64",
+      "BloodPressure": "float64",
+      "SkinThickness": "float64",
+      "Insulin": "float64",
+      "BMI": "float64",
+      "DiabetesPedigreeFunction": "float64",
+      "Age": "int64"
+    },
+    "missing": {
+      "Glucose": 5,
+      "BloodPressure": 35,
+      "SkinThickness": 227,
+      "Insulin": 374,
+      "BMI": 11
+    },
+    "missing_pct": {
+      "Glucose": 0.7,
+      "BloodPressure": 4.6,
+      "SkinThickness": 29.6,
+      "Insulin": 48.7,
+      "BMI": 1.4
+    },
+    "raw_duplicates": 0,
+    "unique_values": {
+      "Pregnancies": 17,
+      "Glucose": 135,
+      "BloodPressure": 46,
+      "SkinThickness": 50,
+      "Insulin": 185,
+      "BMI": 247,
+      "DiabetesPedigreeFunction": 517,
+      "Age": 52
+    },
+    "target_distribution": {
+      "0": 500,
+      "1": 268
+    },
+    "cleaning_log": [
+      "Glucose: 5 physiologically impossible zeros set to missing (row kept, imputed later)",
+      "BloodPressure: 35 physiologically impossible zeros set to missing (row kept, imputed later)",
+      "SkinThickness: 227 physiologically impossible zeros set to missing (row kept, imputed later)",
+      "Insulin: 374 physiologically impossible zeros set to missing (row kept, imputed later)",
+      "BMI: 11 physiologically impossible zeros set to missing (row kept, imputed later)",
+      "duplicates removed: 0",
+      "missing values are NOT dropped; they are median/mode imputed inside the sklearn Pipeline (fit on train folds only, no leakage)"
+    ],
+    "outliers_iqr": {
+      "Pregnancies": 4,
+      "Glucose": 0,
+      "BloodPressure": 14,
+      "SkinThickness": 3,
+      "Insulin": 24,
+      "BMI": 8,
+      "DiabetesPedigreeFunction": 29,
+      "Age": 9
+    }
+  },
+  "why": "Pima Indians cohort (768 women, 8 features). Predicts diabetes onset flag. Does NOT prove diagnosis; single-population data may not generalise."
+}

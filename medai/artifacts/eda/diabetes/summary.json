@@ -1,0 +1,78 @@
+{
+  "raw_shape": [
+    768,
+    9
+  ],
+  "clean_shape": [
+    768,
+    8
+  ],
+  "columns": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "dtypes": {
+    "Pregnancies": "int64",
+    "Glucose": "float64",
+    "BloodPressure": "float64",
+    "SkinThickness": "float64",
+    "Insulin": "float64",
+    "BMI": "float64",
+    "DiabetesPedigreeFunction": "float64",
+    "Age": "int64"
+  },
+  "missing": {
+    "Glucose": 5,
+    "BloodPressure": 35,
+    "SkinThickness": 227,
+    "Insulin": 374,
+    "BMI": 11
+  },
+  "missing_pct": {
+    "Glucose": 0.7,
+    "BloodPressure": 4.6,
+    "SkinThickness": 29.6,
+    "Insulin": 48.7,
+    "BMI": 1.4
+  },
+  "raw_duplicates": 0,
+  "unique_values": {
+    "Pregnancies": 17,
+    "Glucose": 135,
+    "BloodPressure": 46,
+    "SkinThickness": 50,
+    "Insulin": 185,
+    "BMI": 247,
+    "DiabetesPedigreeFunction": 517,
+    "Age": 52
+  },
+  "target_distribution": {
+    "0": 500,
+    "1": 268
+  },
+  "cleaning_log": [
+    "Glucose: 5 physiologically impossible zeros set to missing (row kept, imputed later)",
+    "BloodPressure: 35 physiologically impossible zeros set to missing (row kept, imputed later)",
+    "SkinThickness: 227 physiologically impossible zeros set to missing (row kept, imputed later)",
+    "Insulin: 374 physiologically impossible zeros set to missing (row kept, imputed later)",
+    "BMI: 11 physiologically impossible zeros set to missing (row kept, imputed later)",
+    "duplicates removed: 0",
+    "missing values are NOT dropped; they are median/mode imputed inside the sklearn Pipeline (fit on train folds only, no leakage)"
+  ],
+  "outliers_iqr": {
+    "Pregnancies": 4,
+    "Glucose": 0,
+    "BloodPressure": 14,
+    "SkinThickness": 3,
+    "Insulin": 24,
+    "BMI": 8,
+    "DiabetesPedigreeFunction": 29,
+    "Age": 9
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "name": "heart",
+  "title": "Heart disease",
+  "best_model": "hist_gb",
+  "tuned_params": {
+    "min_samples_leaf": 20,
+    "max_depth": 2,
+    "learning_rate": 0.03
+  },
+  "comparison": {
+    "logreg": {
+      "cv_auc": 0.8913,
+      "cv_f1": 0.8346,
+      "cv_recall": 0.8473
+    },
+    "decision_tree": {
+      "cv_auc": 0.7433,
+      "cv_f1": 0.7419,
+      "cv_recall": 0.7023
+    },
+    "random_forest": {
+      "cv_auc": 0.8925,
+      "cv_f1": 0.8333,
+      "cv_recall": 0.8397
+    },
+    "hist_gb": {
+      "cv_auc": 0.894,
+      "cv_f1": 0.8507,
+      "cv_recall": 0.8702
+    },
+    "neural_net": {
+      "cv_auc": 0.4402,
+      "cv_f1": 0.65,
+      "cv_recall": 0.7939
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.7705,
+    "precision": 0.7568,
+    "recall": 0.8485,
+    "specificity": 0.6786,
+    "f1": 0.8,
+    "roc_auc": 0.868,
+    "pr_auc": 0.8893,
+    "brier": 0.1503,
+    "threshold": 0.44,
+    "confusion": [
+      [
+        19,
+        9
+      ],
+      [
+        5,
+        28
+      ]
+    ],
+    "brier_uncalibrated": 0.15
+  },
+  "importance": {
+    "ca": 0.0709,
+    "cp": 0.0427,
+    "thal": 0.0345,
+    "oldpeak": 0.0239,
+    "thalach": 0.0166,
+    "age": 0.0115,
+    "sex": 0.0088,
+    "slope": 0.0018,
+    "exang": 0.0014,
+    "fbs": 0.0,
+    "restecg": -0.0011,
+    "trestbps": -0.0016,
+    "chol": -0.0074
+  },
+  "fairness": [
+    {
+      "group": "age_group",
+      "value": "30-44",
+      "n": 9,
+      "accuracy": 0.889,
+      "recall": 1.0,
+      "fpr": 0.5,
+      "fnr": 0.0
+    },
+    {
+      "group": "age_group",
+      "value": "45-59",
+      "n": 37,
+      "accuracy": 0.784,
+      "recall": 0.9,
+      "fpr": 0.353,
+      "fnr": 0.1
+    },
+    {
+      "group": "age_group",
+      "value": "60+",
+      "n": 15,
+      "accuracy": 0.667,
+      "recall": 0.5,
+      "fpr": 0.222,
+      "fnr": 0.5
+    },
+    {
+      "group": "sex",
+      "value": "0",
+      "n": 20,
+      "accuracy": 0.9,
+      "recall": 0.941,
+      "fpr": 0.333,
+      "fnr": 0.059
+    },
+    {
+      "group": "sex",
+      "value": "1",
+      "n": 41,
+      "accuracy": 0.707,
+      "recall": 0.75,
+      "fpr": 0.32,
+      "fnr": 0.25
+    }
+  ],
+  "eda": {
+    "raw_shape": [
+      303,
+      14
+    ],
+    "clean_shape": [
+      302,
+      13
+    ],
+    "columns": [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ],
+    "dtypes": {
+      "age": "int64",
+      "sex": "int64",
+      "cp": "int64",
+      "trestbps": "int64",
+      "chol": "int64",
+      "fbs": "int64",
+      "restecg": "int64",
+      "thalach": "int64",
+      "exang": "int64",
+      "oldpeak": "float64",
+      "slope": "int64",
+      "ca": "int64",
+      "thal": "int64"
+    },
+    "missing": {},
+    "missing_pct": {},
+    "raw_duplicates": 1,
+    "unique_values": {
+      "age": 41,
+      "sex": 2,
+      "cp": 4,
+      "trestbps": 49,
+      "chol": 152,
+      "fbs": 2,
+      "restecg": 3,
+      "thalach": 91,
+      "exang": 2,
+      "oldpeak": 40,
+      "slope": 3,
+      "ca": 5,
+      "thal": 4
+    },
+    "target_distribution": {
+      "1": 164,
+      "0": 138
+    },
+    "cleaning_log": [
+      "duplicates removed: 1",
+      "missing values are NOT dropped; they are median/mode imputed inside the sklearn Pipeline (fit on train folds only, no leakage)"
+    ],
+    "outliers_iqr": {
+      "age": 0,
+      "sex": 0,
+      "cp": 0,
+      "trestbps": 9,
+      "chol": 5,
+      "fbs": 45,
+      "restecg": 0,
+      "thalach": 1,
+      "exang": 0,
+      "oldpeak": 5,
+      "slope": 0,
+      "ca": 24,
+      "thal": 2
+    }
+  },
+  "why": "Cleveland-style heart dataset (~300 patients, 13 features). Predicts presence of heart disease. Small sample; categorical codes follow the source encoding."
+}

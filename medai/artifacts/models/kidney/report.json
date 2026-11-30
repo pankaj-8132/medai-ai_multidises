@@ -1,0 +1,291 @@
+{
+  "name": "kidney",
+  "title": "Chronic kidney disease",
+  "best_model": "random_forest",
+  "tuned_params": {
+    "min_samples_leaf": 1,
+    "max_depth": 4
+  },
+  "comparison": {
+    "logreg": {
+      "cv_auc": 0.9997,
+      "cv_f1": 0.995,
+      "cv_recall": 0.995
+    },
+    "decision_tree": {
+      "cv_auc": 0.9555,
+      "cv_f1": 0.9676,
+      "cv_recall": 0.97
+    },
+    "random_forest": {
+      "cv_auc": 0.9998,
+      "cv_f1": 0.995,
+      "cv_recall": 1.0
+    },
+    "hist_gb": {
+      "cv_auc": 0.9992,
+      "cv_f1": 0.9925,
+      "cv_recall": 0.99
+    },
+    "neural_net": {
+      "cv_auc": 0.9904,
+      "cv_f1": 0.9507,
+      "cv_recall": 0.965
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.9875,
+    "precision": 0.9804,
+    "recall": 1.0,
+    "specificity": 0.9667,
+    "f1": 0.9901,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "brier": 0.0034,
+    "threshold": 0.25,
+    "confusion": [
+      [
+        29,
+        1
+      ],
+      [
+        0,
+        50
+      ]
+    ],
+    "brier_uncalibrated": 0.0137
+  },
+  "importance": {
+    "sg": 0.0133,
+    "sc": 0.0016,
+    "al": 0.0012,
+    "hemo": 0.0003,
+    "htn": 0.0003,
+    "dm": 0.0001,
+    "age": 0.0,
+    "bp": 0.0,
+    "su": 0.0,
+    "rbc": 0.0,
+    "pc": 0.0,
+    "pcc": 0.0,
+    "ba": 0.0,
+    "bgr": 0.0,
+    "bu": 0.0,
+    "sod": 0.0,
+    "pot": 0.0,
+    "pcv": 0.0,
+    "wc": 0.0,
+    "rc": 0.0,
+    "cad": 0.0,
+    "appet": 0.0,
+    "pe": 0.0,
+    "ane": 0.0
+  },
+  "fairness": [
+    {
+      "group": "age_group",
+      "value": "30-44",
+      "n": 15,
+      "accuracy": 0.933,
+      "recall": 1.0,
+      "fpr": 0.083,
+      "fnr": 0.0
+    },
+    {
+      "group": "age_group",
+      "value": "45-59",
+      "n": 22,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    {
+      "group": "age_group",
+      "value": "60+",
+      "n": 33,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    },
+    {
+      "group": "age_group",
+      "value": "<30",
+      "n": 9,
+      "accuracy": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "fnr": 0.0
+    }
+  ],
+  "eda": {
+    "raw_shape": [
+      400,
+      26
+    ],
+    "clean_shape": [
+      400,
+      24
+    ],
+    "columns": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wc",
+      "rc",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane"
+    ],
+    "dtypes": {
+      "age": "float64",
+      "bp": "float64",
+      "sg": "float64",
+      "al": "float64",
+      "su": "float64",
+      "rbc": "str",
+      "pc": "str",
+      "pcc": "str",
+      "ba": "str",
+      "bgr": "float64",
+      "bu": "float64",
+      "sc": "float64",
+      "sod": "float64",
+      "pot": "float64",
+      "hemo": "float64",
+      "pcv": "float64",
+      "wc": "float64",
+      "rc": "float64",
+      "htn": "str",
+      "dm": "str",
+      "cad": "str",
+      "appet": "str",
+      "pe": "str",
+      "ane": "str"
+    },
+    "missing": {
+      "age": 9,
+      "bp": 12,
+      "sg": 47,
+      "al": 46,
+      "su": 49,
+      "rbc": 152,
+      "pc": 65,
+      "pcc": 4,
+      "ba": 4,
+      "bgr": 44,
+      "bu": 19,
+      "sc": 17,
+      "sod": 87,
+      "pot": 88,
+      "hemo": 52,
+      "pcv": 71,
+      "wc": 106,
+      "rc": 131,
+      "htn": 2,
+      "dm": 2,
+      "cad": 2,
+      "appet": 1,
+      "pe": 1,
+      "ane": 1
+    },
+    "missing_pct": {
+      "age": 2.2,
+      "bp": 3.0,
+      "sg": 11.8,
+      "al": 11.5,
+      "su": 12.2,
+      "rbc": 38.0,
+      "pc": 16.2,
+      "pcc": 1.0,
+      "ba": 1.0,
+      "bgr": 11.0,
+      "bu": 4.8,
+      "sc": 4.2,
+      "sod": 21.8,
+      "pot": 22.0,
+      "hemo": 13.0,
+      "pcv": 17.8,
+      "wc": 26.5,
+      "rc": 32.8,
+      "htn": 0.5,
+      "dm": 0.5,
+      "cad": 0.5,
+      "appet": 0.2,
+      "pe": 0.2,
+      "ane": 0.2
+    },
+    "raw_duplicates": 0,
+    "unique_values": {
+      "age": 76,
+      "bp": 10,
+      "sg": 5,
+      "al": 6,
+      "su": 6,
+      "rbc": 2,
+      "pc": 2,
+      "pcc": 2,
+      "ba": 2,
+      "bgr": 146,
+      "bu": 118,
+      "sc": 84,
+      "sod": 34,
+      "pot": 40,
+      "hemo": 115,
+      "pcv": 42,
+      "wc": 89,
+      "rc": 45,
+      "htn": 2,
+      "dm": 2,
+      "cad": 2,
+      "appet": 2,
+      "pe": 2,
+      "ane": 2
+    },
+    "target_distribution": {
+      "1": 250,
+      "0": 150
+    },
+    "cleaning_log": [
+      "pcv: coerced text to numeric (invalid -> missing)",
+      "wc: coerced text to numeric (invalid -> missing)",
+      "rc: coerced text to numeric (invalid -> missing)",
+      "duplicates removed: 0",
+      "missing values are NOT dropped; they are median/mode imputed inside the sklearn Pipeline (fit on train folds only, no leakage)"
+    ],
+    "outliers_iqr": {
+      "age": 10,
+      "bp": 36,
+      "sg": 0,
+      "al": 0,
+      "su": 61,
+      "bgr": 34,
+      "bu": 38,
+      "sc": 51,
+      "sod": 16,
+      "pot": 4,
+      "hemo": 1,
+      "pcv": 1,
+      "wc": 10,
+      "rc": 1
+    }
+  },
+  "why": "UCI CKD dataset (400 patients, 24 features, many missing). Predicts CKD vs not. Features like haemoglobin are partly consequences of CKD, so scores are very high; screening support only."
+}

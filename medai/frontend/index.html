@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedAI · Risk &amp; Prescription Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E8EEF0;--panel:#F8FBFB;--ink:#0F2A33;--mute:#5B7279;--line:#CBD8DC;--accent:#0E7C86;--on:#fff;--side:#0F2A33;--sideink:#CFE3E7;--hi:#B4234B;--mo:#B7791F;--lo:#2F7D5B;--shadow:0 1px 2px rgba(15,42,51,.06),0 8px 24px -12px rgba(15,42,51,.18)}
+@media(prefers-color-scheme:dark){:root{--bg:#0A171B;--panel:#122328;--ink:#E3EEF0;--mute:#8FA9B0;--line:#243F48;--accent:#4FC3CC;--on:#06222A;--side:#081216;--hi:#F0668A;--mo:#E8B04A;--lo:#5FCB9A;--shadow:0 8px 24px -12px #0008}}
+*{box-sizing:border-box}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;letter-spacing:-.01em}h3{font-size:18px;margin-bottom:8px}
+aside{background:var(--side);color:var(--sideink);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font:700 22px 'Bricolage Grotesque';color:#fff;padding:0 10px 18px;display:flex;gap:8px;align-items:center}.brand i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,195,204,.25)}
+#nav a{display:block;padding:9px 12px;border-radius:9px;color:var(--sideink);text-decoration:none;cursor:pointer;font-weight:500}
+#nav a:hover{background:rgba(255,255,255,.07)}#nav a.on{background:var(--accent);color:var(--on)}
+.side-note{margin-top:auto;font-size:12px;opacity:.7;padding:10px}
+main{padding:26px clamp(16px,3vw,40px) 70px;min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header.top h1{font-size:clamp(26px,3.4vw,36px)}
+.banner{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--mo);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mute);max-width:560px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.two{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:16px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mute);gap:3px}label i{font-style:normal;opacity:.7}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{font:600 15px Figtree;background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;margin-top:6px}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer;font:500 14px Figtree}.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);margin:2px 4px 2px 0}
+.high{color:var(--hi)}.moderate{color:var(--mo)}.low{color:var(--lo)}.chip.high{border-color:var(--hi)}.chip.moderate{border-color:var(--mo)}.chip.low{border-color:var(--lo)}
+.mute{color:var(--mute)}.sm{font-size:13px}.big{font:700 40px/1 'Bricolage Grotesque'}
+.gauge{width:100%;max-width:260px;display:block;margin:auto}.gc{text-align:center}
+.bar{height:8px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.cb{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:5px 0}.cb .tr{position:relative;height:10px;background:var(--line);border-radius:5px}
+.cb .tr i{position:absolute;top:0;height:100%;border-radius:5px}
+.alert{border-left:4px solid var(--mo);background:var(--bg);padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14px}.alert.High,.alert.Moderate{border-color:var(--hi)}.alert.Low{border-color:var(--mo)}
+.med{padding:12px 0;border-bottom:1px solid var(--line)}.med:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500;font-size:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;margin-bottom:10px;color:var(--mute)}.drop input{border:0;background:none}
+.chat{height:380px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}.msg{padding:9px 13px;border-radius:14px;max-width:80%;white-space:pre-wrap}.me{align-self:flex-end;background:var(--accent);color:var(--on)}.bot{background:var(--bg);border:1px solid var(--line)}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}.tl div{position:relative;margin:0 0 14px}.tl div:before{content:"";position:absolute;left:-23px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.gal img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+.tile b{display:block;font:700 26px 'Bricolage Grotesque'}.tile span{font-size:12px;color:var(--mute)}
+details{margin:8px 0}summary{cursor:pointer;color:var(--accent);font-weight:500}
+input[type=range]{padding:0;accent-color:var(--accent)}
+.foot{position:fixed;bottom:0;left:230px;right:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 16px;font-size:12px;color:var(--mute);text-align:center}
+@media(max-width:860px){body{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;padding:10px}#nav{display:flex;flex-wrap:wrap}.brand{padding:0 8px}.side-note{display:none}.two{grid-template-columns:1fr}.foot{left:0}.cb{grid-template-columns:100px 1fr 60px}}
+@media print{aside,.foot,.noprint{display:none}body{display:block;background:#fff}.card{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<aside><div class="brand"><i></i>MedAI</div><nav id="nav">
+<a data-v="overview">Overview</a><a data-v="assess">Risk assessment</a><a data-v="rx">Prescription</a><a data-v="imaging">Chest imaging</a><a data-v="labs">Lab reports</a><a data-v="chat">Assistant</a><a data-v="lab">Model lab</a><a data-v="report">Health summary</a></nav>
+<div class="side-note">Decision support only. Your data stays in this browser session unless you clear it.<br><a href="#" id="clr" style="color:inherit">Clear saved data</a></div></aside>
+<main><header class="top"><div><h1 id="title"></h1></div><div class="banner noprint">Screening and education only. Prediction ≠ diagnosis · association ≠ causation · medicine indication ≠ confirmed disease.</div></header>
+<div id="err"></div><div id="view"></div></main>
+<div class="foot">This AI-generated result is for decision support and educational purposes only and must be reviewed by a qualified healthcare professional.</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(p,o={}){const r=await fetch(p,o);let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(typeof j.detail==='string'?j.detail:'Request failed ('+r.status+')');return j}
+const post=(p,b)=>api(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const S={schema:{},hist:ld('medai.h',[]),ev:ld('medai.e',[]),res:{},meds:null,msgs:[{b:1,t:'Hi! Ask why a risk is high, what a medicine is generally used for, or a general health question. I answer from a vetted knowledge base and show sources.'}]};
+const view=$('#view'),pct=x=>Math.round(x*100)+'%',lc=l=>String(l).toLowerCase();
+const TITLES={overview:'Your health overview',assess:'Multi-disease risk assessment',rx:'Prescription intelligence',imaging:'Chest imaging screening',labs:'Lab report analyzer',chat:'Health assistant',lab:'Model lab: data, models, evaluation',report:'Health summary'};
+const addEv=(k,t)=>{S.ev.push({t:Date.now(),k,x:t});S.ev=S.ev.slice(-80);sv('medai.e',S.ev)};
+const fdate=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function gauge(s,thr){const L=Math.PI*80,z=[[0,thr/2,'var(--lo)'],[thr/2,thr,'var(--mo)'],[thr,1,'var(--hi)']];
+return `<svg viewBox="0 0 200 112" class="gauge" role="img" aria-label="Risk ${pct(s)}">${z.map(([a,b,c])=>`<path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="0 ${a*L} ${(b-a)*L+.5} ${L*2}"/>`).join('')}<g style="transform:rotate(${-90+s*180}deg);transform-origin:100px 100px;transition:transform .9s cubic-bezier(.2,.8,.2,1)"><path d="M100 100L100 34" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="var(--ink)"/></g></svg>`}
+const empty=m=>`<div class="card mute">${m}</div>`;
+function fieldHtml(f){const lab=`${esc(f.label)}${f.unit?` <i>(${esc(f.unit)})</i>`:''}`;
+if(f.type==='number')return `<label>${lab}<input name="${f.name}" type="number" step="any" min="${f.min}" max="${f.max}" ${f.core?`value="${f.default}"`:`placeholder="e.g. ${f.default}"`}></label>`;
+return `<label>${lab}<select name="${f.name}">${f.core?'':'<option value="">unknown</option>'}${f.options.map(([v,t])=>`<option value="${esc(v)}" ${f.core&&v==f.default?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`}
+const readForm=(f,m)=>{const o={};m.fields.forEach(x=>{const v=f.elements[x.name].value;if(v!=='')o[x.name]=v});return o};
+function latest(d){const h=S.hist.filter(x=>x.d===d);return[h[h.length-1],h[h.length-2]]}
+function alerts(){const out=[];
+for(const d in S.schema){const[a,b]=latest(d);if(!a)continue;
+ if(b&&a.s-b.s>=.1)out.push({sev:'High',t:`${a.title} risk rose ${Math.round((a.s-b.s)*100)} points`,why:`Model score went from ${pct(b.s)} to ${pct(a.s)} between assessments.`,act:'Review what changed in the explanation and discuss with a clinician.'});
+ if(a.l==='High')out.push({sev:'High',t:`${a.title}: high screening result`,why:`Score ${pct(a.s)} is above the model's screening threshold.`,act:'This is not a diagnosis. Consult a healthcare professional.'});
+ const r=S.res[d]?.r;if(r){const mi=r.data_quality.missing.filter(m=>m.important);if(mi.length)out.push({sev:'Low',t:`${a.title}: key inputs missing`,why:`${mi.map(m=>m.label).join(', ')} strongly influence this model but were not provided.`,act:'Ask a healthcare professional whether these tests are appropriate.'})}}
+const A=S.meds?.analysis;if(A){A.alerts.forEach(x=>out.push({sev:x.severity,t:x.type==='interaction'?'Possible medication interaction':'Medication notice',why:x.reason,act:x.action}));
+ if(S.meds.ocr&&S.meds.ocr.available&&S.meds.ocr.confidence<.6)out.push({sev:'Low',t:'OCR confidence is low',why:`Average OCR confidence ${pct(S.meds.ocr.confidence)}.`,act:'Verify every medicine against the original prescription.'})}
+return out}
+const alertHtml=a=>`<div class="alert ${a.sev}"><b>${esc(a.t)}</b> <span class="chip ${lc(a.sev)}">${a.sev}</span><br>${esc(a.why)}<br><span class="mute sm">What to do: ${esc(a.act)}</span></div>`;
+
+/* ---------- OVERVIEW ---------- */
+function overview(){const ds=Object.keys(S.schema);
+const cards=ds.map(d=>{const[a,b]=latest(d),t=S.schema[d].title;if(!a)return `<div class="card"><h3>${t}</h3><p class="mute">Not assessed yet.</p><button class="btn ghost" data-go="assess" data-d="${d}">Assess now</button></div>`;
+const dl=b?Math.round((a.s-b.s)*100):null;return `<div class="card gc"><h3>${t}</h3>${gauge(a.s,a.thr)}<div class="big ${lc(a.l)}">${pct(a.s)}</div><div><span class="chip ${lc(a.l)}">${a.l}</span>${dl!==null?`<span class="chip">${dl>=0?'+':''}${dl} pts vs previous</span>`:''}</div><p class="mute sm">${fdate(a.t)}</p></div>`}).join('');
+const al=alerts(),ev=[...S.ev].reverse().slice(0,12);
+view.innerHTML=`<div class="grid">${cards||empty('Models not loaded.')}</div>
+<div class="two" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Early-warning alerts</h3>${al.length?al.map(alertHtml).join(''):'<p class="mute">No alerts. Run an assessment or scan a prescription to generate them.</p>'}</div>
+<div class="card"><h3>Health timeline</h3>${ev.length?`<div class="tl">${ev.map(e=>`<div><b>${esc(e.k)}</b> <span class="mute sm">${fdate(e.t)}</span><br>${esc(e.x)}</div>`).join('')}</div>`:'<p class="mute">Your assessments, prescriptions and lab uploads will appear here.</p>'}</div></div>`;
+$$('[data-go]').forEach(b=>b.onclick=()=>{S.cur=b.dataset.d;go(b.dataset.go)})}
+
+/* ---------- ASSESS ---------- */
+function assess(){const ds=Object.keys(S.schema);if(!ds.length)return view.innerHTML=empty('No trained models found. Run <code>python -m ml.train</code>.');
+const d=S.schema[S.cur]?S.cur:ds[0];S.cur=d;const m=S.schema[d];
+view.innerHTML=`<div class="tabs">${ds.map(k=>`<button class="tab ${k===d?'on':''}" data-d="${k}">${S.schema[k].title}</button>`).join('')}</div>
+<div class="two"><form id="af" class="card"><h3>${m.title}</h3><p class="mute sm">${esc(m.why)}</p><div class="fields">${m.fields.filter(f=>f.core).map(fieldHtml).join('')}</div>
+<details><summary>Advanced fields (optional; leave blank if unknown)</summary><div class="fields">${m.fields.filter(f=>!f.core).map(fieldHtml).join('')}</div></details><button class="btn">Assess risk</button><div id="ferr" class="high sm"></div></form><div id="out"></div></div>`;
+$$('.tab').forEach(b=>b.onclick=()=>{S.cur=b.dataset.d;assess()});
+$('#af').onsubmit=async e=>{e.preventDefault();const inputs=readForm(e.target,m);$('#ferr').textContent='';
+ try{const r=await post('/api/predict/'+d,{inputs});S.res[d]={r,inputs};S.hist.push({t:Date.now(),d,title:r.title,s:r.risk_score,l:r.risk_level,thr:r.threshold});S.hist=S.hist.slice(-100);sv('medai.h',S.hist);addEv('Risk assessment',`${r.title}: ${r.risk_level} (${pct(r.risk_score)})`);show(r,inputs,m)}catch(x){$('#ferr').textContent=x.message}};
+if(S.res[d])show(S.res[d].r,S.res[d].inputs,m)}
+function show(r,inputs,m){const mx=Math.max(...r.contributions.map(c=>Math.abs(c.contribution)),.01);
+const sl=m.fields.filter(f=>f.type==='number'&&f.core).slice(0,4);
+$('#out').innerHTML=`<div class="card gc"><h3>${r.title} screening</h3>${gauge(r.risk_score,r.threshold)}<div class="big ${lc(r.risk_level)}">${pct(r.risk_score)}</div><span class="chip ${lc(r.risk_level)}">${r.risk_level} risk</span>
+<p class="mute sm">Screen-positive threshold ${pct(r.threshold)} (tuned for ≥80% sensitivity). Model: ${r.model.type}, test AUC ${r.model.auc}, recall ${r.model.recall}.</p></div>
+<div class="card"><h3>Why this score?</h3><p class="mute sm">Change in risk when each input is replaced by the training-data typical value. Red raises the estimate, green lowers it.</p>
+${r.contributions.map(c=>`<div class="cb"><span>${esc(c.feature)} <i class="mute">${typeof c.value==='number'?+c.value.toFixed(2):esc(c.value)}</i></span><div class="tr"><i style="${c.contribution>=0?'left:50%':'right:50%'};width:${Math.abs(c.contribution)/mx*50}%;background:var(${c.contribution>=0?'--hi':'--lo'})"></i></div><b>${c.contribution>0?'+':''}${(c.contribution*100).toFixed(1)}</b></div>`).join('')}<p class="mute sm">${esc(r.note)}</p></div>
+<div class="card"><h3>Data quality</h3><div class="bar"><i style="width:${r.data_quality.completeness*100}%"></i></div><p class="sm">${pct(r.data_quality.completeness)} of inputs provided. Risk score, model confidence and data quality are different things.</p>
+${r.data_quality.missing.map(x=>`<p class="sm"><b>${esc(x.label)}</b> is unavailable. ${x.important?'It is one of the most influential inputs for this model, so it could change the estimate. ':''}Ask a healthcare professional about appropriate testing.</p>`).join('')}</div>
+<div class="card"><h3>What-if simulator</h3><p class="mute sm">Model-estimated risk under hypothetical changes, not a medical outcome.</p>
+${sl.map(f=>{const v=+(inputs[f.name]??f.default);return `<label>${esc(f.label)}: <b id="v-${f.name}">${v}</b><input type="range" data-w="${f.name}" min="${f.min}" max="${f.max}" step="${(f.max-f.min)/200}" value="${v}"></label>`}).join('')}
+<p id="wi" class="sm">Move a slider to explore.</p></div>
+<div class="card"><h3>Questions to discuss with your doctor</h3><ol>${r.doctor_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`;
+let tm;$$('[data-w]').forEach(s=>s.oninput=()=>{$('#v-'+s.dataset.w).textContent=(+s.value).toFixed(1);clearTimeout(tm);tm=setTimeout(async()=>{const ch={};$$('[data-w]').forEach(x=>ch[x.dataset.w]=+x.value);
+ try{const w=await post('/api/whatif/'+r.disease,{inputs,changes:ch});$('#wi').innerHTML=`Hypothetical risk <b class="${lc(w.level)}">${pct(w.hypothetical)}</b> (${w.delta_points>=0?'+':''}${w.delta_points} points vs your entered values). <span class="mute">${esc(w.note)}</span>`}catch(x){$('#wi').textContent=x.message}},300)})}
+
+/* ---------- PRESCRIPTION ---------- */
+const SAMPLE='Tab Metformin 500 mg BD x 30 days\nTab Amlodipine 5 mg OD\nTab Aspirin 75 mg OD\nTab Ibuprofen 400 mg TDS';
+function rx(){view.innerHTML=`<div class="two"><div class="card"><h3>Add prescription</h3><div class="drop"><input type="file" id="rf" accept="image/*"><div class="sm">Photo of a printed prescription (OCR), or paste lines below</div></div>
+<textarea id="rt" rows="7">${esc(SAMPLE)}</textarea><button class="btn" id="rgo">Analyze medicines</button><div id="rerr" class="high sm"></div></div><div id="rout">${S.meds?'':empty('Results appear here.')}</div></div>`;
+$('#rgo').onclick=async()=>{const f=$('#rf').files[0];$('#rerr').textContent='';const lv={};for(const d in S.res)lv[d]=S.res[d].r.risk_level;
+ try{let a,ocr=null,q=null;if(f){const fd=new FormData();fd.append('file',f);const r=await api('/api/prescription/scan',{method:'POST',body:fd});q=r.quality;ocr=r.ocr;a=r.analysis;
+   if(!q.ok){S.meds=null;return showRx(null,q,null)}if(!a){$('#rerr').textContent=(ocr&&ocr.error)||'No text could be read. Paste the text instead.';return showRx(null,q,ocr)}
+   a=await post('/api/medications/analyze',{lines:ocr.text.split('\n'),assessments:lv})}
+ else a=await post('/api/medications/analyze',{lines:$('#rt').value.split('\n'),assessments:lv});
+ S.meds={analysis:a,ocr};addEv('Prescription',`${a.medications.length} medicine(s) analysed, ${a.alerts.length} notice(s)`);showRx(a,q,ocr)}catch(x){$('#rerr').textContent=x.message}};
+if(S.meds)showRx(S.meds.analysis,null,S.meds.ocr)}
+function showRx(a,q,o){let h='';if(q)h+=`<div class="card"><h3>Image quality: <span class="${q.label==='Good'?'low':q.label==='Fair'?'moderate':'high'}">${q.label}</span></h3><p class="sm">${q.reasons.map(esc).join('; ')}.</p>${q.recommendation?`<p class="sm"><b>${esc(q.recommendation)}</b></p>`:''}${o&&o.available?`<p class="sm">OCR confidence ${pct(o.confidence)}. Handwriting accuracy is not guaranteed; verify with the original prescription.</p>`:''}</div>`;
+if(a){h+=`<div class="card"><h3>Detected medicines</h3>${a.medications.map(m=>m.generic?`<div class="med"><b>${esc(m.normalized)}</b> ${(m.brand_names||[]).slice(0,2).map(b=>`<span class="chip">${esc(b)}</span>`).join('')}<span class="chip">${esc(m.class)}</span><br>
+${[m.strength,m.frequency,m.duration].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}<div class="bar" style="max-width:160px;margin:6px 0"><i style="width:${m.confidence*100}%"></i></div><span class="sm">Match confidence ${pct(m.confidence)}</span>
+<p class="sm" style="margin:4px 0"><b>Possible indication:</b> ${esc(m.possible_indication)}</p><p class="mute sm" style="margin:0">${esc(m.note)}</p></div>`:`<div class="med"><b>Unknown / Requires Verification</b><br><span class="mute sm">${esc(m.raw)}</span></div>`).join('')||'<p class="mute">No medicine lines recognised.</p>'}</div>
+<div class="card"><h3>Safety analysis</h3>${a.alerts.length?a.alerts.map(x=>alertHtml({sev:x.severity,t:x.type.replace('_',' '),why:x.reason,act:x.action+' Source: '+x.source})).join(''):'<p class="mute">No notices from the knowledge base. It is small, so this is not an all-clear.</p>'}</div>
+${a.rationale.length?`<div class="card"><h3>Clinical rationale</h3><ul>${a.rationale.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+<div class="card"><h3>Questions for your pharmacist</h3><ol>${a.pharmacist_questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div>`}
+$('#rout').innerHTML=h}
+
+/* ---------- IMAGING ---------- */
+async function imaging(){let st={};try{st=await api('/api/imaging/status')}catch{}
+view.innerHTML=`<div class="two"><div class="card"><h3>Upload a chest image</h3><label>Condition<select id="it">${Object.entries(st).map(([k,v])=>`<option value="${k}">${esc(v.label)} ${v.trained?'':'(not trained yet)'}</option>`).join('')}</select></label>
+<div class="drop" style="margin-top:10px"><input type="file" id="if" accept="image/*"></div><img id="ip" style="max-width:100%;border-radius:10px;display:none"><button class="btn" id="ig">Run screening</button><div id="ierr" class="high sm"></div>
+<p class="mute sm">Image models need your image folders. Put them in <code>data/images/&lt;condition&gt;/&lt;class&gt;/</code> and run <code>python -m ml.train_images</code>.</p></div><div id="iout"></div></div>`;
+$('#if').onchange=e=>{const f=e.target.files[0];if(f){$('#ip').src=URL.createObjectURL(f);$('#ip').style.display='block'}};
+$('#ig').onclick=async()=>{const f=$('#if').files[0];$('#ierr').textContent='';if(!f)return $('#ierr').textContent='Choose an image first.';const fd=new FormData();fd.append('file',f);
+ try{const r=await api('/api/imaging/'+$('#it').value,{method:'POST',body:fd});addEv('Imaging',`${r.task}: top class ${r.predictions[0].label} (${pct(r.predictions[0].probability)})`);
+  $('#iout').innerHTML=`<div class="card"><h3>Result</h3>${r.predictions.map(p=>`<div class="cb" style="grid-template-columns:120px 1fr 50px"><span>${esc(p.label)}</span><div class="bar"><i style="width:${p.probability*100}%"></i></div><b>${pct(p.probability)}</b></div>`).join('')}<p class="mute sm">${esc(r.note)} Test AUC ${r.test_auc}.</p></div>`}catch(x){$('#ierr').textContent=x.message}}}
+
+/* ---------- LABS ---------- */
+function labs(){view.innerHTML=`<div class="two"><div class="card"><h3>Paste report lines</h3><textarea id="lt" rows="8">HbA1c 7.2 % (4.0 - 5.6)\nFasting Glucose 118 mg/dL (70 - 99)\nTotal Cholesterol 205 mg/dL (0 - 200)\nHDL 38 mg/dL (40 - 60)</textarea><button class="btn" id="lg">Extract values</button>
+<h3 style="margin-top:18px">Trend over time</h3><input id="tv" value="6.1, 6.5, 7.0, 7.2"><button class="btn ghost" id="tg">Analyze trend</button></div><div id="lo"></div></div>`;
+$('#lg').onclick=async()=>{try{const r=await post('/api/labs/parse',{text:$('#lt').value});addEv('Lab report',`${r.results.length} value(s) extracted`);
+ $('#lo').innerHTML=`<div class="card"><h3>Extracted values</h3><table><tr><th>Test</th><th>Value</th><th>Range (from report)</th><th>Status</th></tr>${r.results.map(x=>`<tr><td>${esc(x.test)}</td><td>${x.value} ${esc(x.unit||'')}</td><td>${esc(x.reference_range||'-')}</td><td class="${x.status.startsWith('Above')||x.status.startsWith('Below')?'high':''}">${esc(x.status)}</td></tr>`).join('')}</table><p class="mute sm">Reference ranges are only taken from the report; none are invented.</p></div>`}catch(x){$('#lo').innerHTML=empty(esc(x.message))}};
+$('#tg').onclick=async()=>{const v=$('#tv').value.split(/[,\s]+/).map(Number).filter(x=>!isNaN(x));try{const r=await post('/api/labs/trend',{values:v});const mn=Math.min(...v),mx=Math.max(...v),pts=v.map((y,i)=>`${10+i*(280/Math.max(v.length-1,1))},${90-(mx===mn?.5:(y-mn)/(mx-mn))*70}`).join(' ');
+ $('#lo').innerHTML=`<div class="card"><h3>Trend: ${esc(r.trend)}</h3><svg viewBox="0 0 300 100" style="width:100%"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="3"/>${pts.split(' ').map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="4" fill="var(--accent)"/>`).join('')}</svg><p class="sm">The recorded values show a <b>${esc(r.trend.toLowerCase())}</b> pattern across ${v.length} measurements. ${esc(r.note)}</p></div>`}catch(x){$('#lo').innerHTML=empty(esc(x.message))}}}
+
+/* ---------- ASSISTANT ---------- */
+function ctx(){const a={};for(const d in S.res)a[d]=S.res[d].r;return{assessments:a,meds:S.meds?.analysis.medications||[],alerts:S.meds?.analysis.alerts||[]}}
+function chat(){view.innerHTML=`<div class="card"><div class="chat" id="log"></div><div class="tabs" style="margin:10px 0">${['Why is my risk high?','What is HbA1c?','What are my medicines used for?','Can I stop my medicine?','What are risk factors for kidney disease?'].map(q=>`<button class="tab" data-q="${q}">${q}</button>`).join('')}</div>
+<div style="display:flex;gap:8px"><input id="cq" placeholder="Ask a question…" maxlength="500"><button class="btn" id="cs" style="margin:0">Send</button></div></div>`;
+const draw=()=>{$('#log').innerHTML=S.msgs.map(m=>`<div class="msg ${m.b?'bot':'me'}">${esc(m.t)}${m.s&&m.s.length?`<br>${m.s.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}`:''}</div>`).join('');$('#log').scrollTop=1e6};draw();
+const send=async q=>{q=q.trim();if(!q)return;S.msgs.push({t:q});draw();$('#cq').value='';try{const r=await post('/api/chat',{question:q,context:ctx()});S.msgs.push({b:1,t:r.answer,s:r.sources})}catch(x){S.msgs.push({b:1,t:'Assistant unavailable: '+x.message})}draw()};
+$('#cs').onclick=()=>send($('#cq').value);$('#cq').onkeydown=e=>e.key==='Enter'&&send($('#cq').value);$$('[data-q]').forEach(b=>b.onclick=()=>send(b.dataset.q))}
+
+/* ---------- MODEL LAB ---------- */
+async function lab(){const ds=Object.keys(S.schema);if(!ds.length)return view.innerHTML=empty('No models.');const d=S.labd&&S.schema[S.labd]?S.labd:ds[0];S.labd=d;
+view.innerHTML=`<div class="tabs">${ds.map(k=>`<button class="tab ${k===d?'on':''}" data-d="${k}">${S.schema[k].title}</button>`).join('')}</div><div id="lb">${empty('Loading…')}</div>`;
+$$('.tab').forEach(b=>b.onclick=()=>{S.labd=b.dataset.d;lab()});
+try{const r=await api(`/api/models/${d}/report`),m=r.test_metrics,e=r.eda_summary;const T=(k,v)=>`<div class="card tile"><b>${v}</b><span>${k}</span></div>`;
+$('#lb').innerHTML=`<p class="mute">${esc(r.why)}</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${T('ROC-AUC',m.roc_auc)}${T('Recall (sensitivity)',m.recall)}${T('Specificity',m.specificity)}${T('Precision',m.precision)}${T('F1',m.f1)}${T('Brier (calibrated)',m.brier)}${T('Brier (before calibration)',m.brier_uncalibrated)}${T('Threshold',m.threshold)}</div>
+<div class="two" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Model comparison (5-fold CV)</h3><table><tr><th>Model</th><th>AUC</th><th>F1</th><th>Recall</th></tr>${Object.entries(r.comparison).sort((a,b)=>b[1].cv_auc-a[1].cv_auc).map(([k,v])=>`<tr><td>${k===r.best_model?'<b>'+k+' ✓</b>':k}</td><td>${v.cv_auc}</td><td>${v.cv_f1}</td><td>${v.cv_recall}</td></tr>`).join('')}</table><p class="mute sm">Selected by cross-validated AUC, then tuned (${esc(JSON.stringify(r.tuned_params))}), calibrated and thresholded on out-of-fold predictions.</p></div>
+<div class="card"><h3>Fairness check (test set)</h3><table><tr><th>Group</th><th>n</th><th>Recall</th><th>FPR</th><th>FNR</th></tr>${r.fairness.map(f=>`<tr><td>${f.group}: ${esc(f.value)}</td><td>${f.n}</td><td>${f.recall}</td><td>${f.fpr}</td><td>${f.fnr}</td></tr>`).join('')}</table><p class="mute sm">Small groups give noisy estimates. Gaps are a prompt to investigate, not proof of bias.</p></div></div>
+<div class="card"><h3>Data cleaning decisions</h3><p class="sm">${e.raw_shape[0]} rows × ${e.raw_shape[1]} columns → ${e.clean_shape[0]} × ${e.clean_shape[1]} after cleaning. Missing: ${Object.entries(e.missing_pct).map(([k,v])=>k+' '+v+'%').join(', ')||'none'}.</p><ul class="sm">${e.cleaning_log.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+<div class="card"><h3>Evaluation plots</h3><div class="gal">${r.images.model.map(i=>`<img loading="lazy" alt="${i}" src="/artifacts/models/${d}/${i}">`).join('')}</div></div>
+<div class="card"><h3>Exploratory data analysis</h3><div class="gal">${r.images.eda.map(i=>`<img loading="lazy" alt="${i}" src="/artifacts/eda/${d}/${i}">`).join('')}</div></div>`}catch(x){$('#lb').innerHTML=empty(esc(x.message))}}
+
+/* ---------- REPORT ---------- */
+function report(){const ds=Object.keys(S.res),A=S.meds?.analysis,al=alerts();
+view.innerHTML=`<div class="noprint" style="margin-bottom:12px"><button class="btn" onclick="print()">Print / save as PDF</button></div>
+<div class="card"><h2>Patient health summary</h2><p class="mute sm">Generated ${new Date().toLocaleString()} · AI-generated decision-support summary</p></div>
+<div class="card"><h3>Risk overview</h3>${ds.length?`<table><tr><th>Condition</th><th>Level</th><th>Score</th><th>Top contributing inputs</th></tr>${ds.map(d=>{const r=S.res[d].r;return `<tr><td>${esc(r.title)}</td><td class="${lc(r.risk_level)}">${r.risk_level}</td><td>${pct(r.risk_score)}</td><td>${r.contributions.slice(0,3).map(c=>esc(c.feature)).join(', ')}</td></tr>`}).join('')}</table>`:'<p class="mute">No assessments yet.</p>'}</div>
+<div class="card"><h3>Detected medications</h3>${A?A.medications.map(m=>`<p class="sm"><b>${esc(m.normalized)}</b> ${[m.strength,m.frequency,m.duration].filter(Boolean).join(' · ')}${m.possible_indication?' — '+esc(m.possible_indication):''}</p>`).join(''):'<p class="mute">No prescription analysed.</p>'}</div>
+<div class="card"><h3>Alerts and potential medication issues</h3>${al.length?al.map(alertHtml).join(''):'<p class="mute">None.</p>'}</div>
+<div class="card"><h3>Questions to discuss with your doctor</h3><ol>${ds.flatMap(d=>S.res[d].r.doctor_questions.slice(0,2)).map(q=>`<li>${esc(q)}</li>`).join('')||'<li class="mute">Run an assessment first.</li>'}</ol></div>
+<div class="card"><h3>Recent changes</h3><div class="tl">${[...S.ev].reverse().slice(0,10).map(e=>`<div><b>${esc(e.k)}</b> <span class="mute sm">${fdate(e.t)}</span><br>${esc(e.x)}</div>`).join('')||'<p class="mute">Nothing yet.</p>'}</div></div>
+<p class="mute sm">This AI-generated result is for decision support and educational purposes only and must be reviewed by a qualified healthcare professional. Contributions describe the model, not causes.</p>`}
+
+const V={overview,assess,rx,imaging,labs,chat,lab,report};
+function go(n){S.v=n;$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===n));$('#title').textContent=TITLES[n];V[n]();history.replaceState(null,'','#'+n);scrollTo(0,0)}
+$$('#nav a').forEach(a=>a.onclick=()=>go(a.dataset.v));
+$('#clr').onclick=e=>{e.preventDefault();S.hist=[];S.ev=[];S.res={};S.meds=null;sv('medai.h',[]);sv('medai.e',[]);go('overview')};
+(async()=>{try{S.schema=await api('/api/models')}catch(x){$('#err').innerHTML=`<div class="card" style="border-left:4px solid var(--hi)"><b>Backend not reachable.</b> Start it with <code>.\\run_windows.ps1</code> and open <code>http://localhost:8000</code>. (${esc(x.message)})</div>`}
+const h=location.hash.slice(1);go(V[h]?h:'overview')})();
+</script></body></html>

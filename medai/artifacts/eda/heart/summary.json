@@ -1,0 +1,81 @@
+{
+  "raw_shape": [
+    303,
+    14
+  ],
+  "clean_shape": [
+    302,
+    13
+  ],
+  "columns": [
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal"
+  ],
+  "dtypes": {
+    "age": "int64",
+    "sex": "int64",
+    "cp": "int64",
+    "trestbps": "int64",
+    "chol": "int64",
+    "fbs": "int64",
+    "restecg": "int64",
+    "thalach": "int64",
+    "exang": "int64",
+    "oldpeak": "float64",
+    "slope": "int64",
+    "ca": "int64",
+    "thal": "int64"
+  },
+  "missing": {},
+  "missing_pct": {},
+  "raw_duplicates": 1,
+  "unique_values": {
+    "age": 41,
+    "sex": 2,
+    "cp": 4,
+    "trestbps": 49,
+    "chol": 152,
+    "fbs": 2,
+    "restecg": 3,
+    "thalach": 91,
+    "exang": 2,
+    "oldpeak": 40,
+    "slope": 3,
+    "ca": 5,
+    "thal": 4
+  },
+  "target_distribution": {
+    "1": 164,
+    "0": 138
+  },
+  "cleaning_log": [
+    "duplicates removed: 1",
+    "missing values are NOT dropped; they are median/mode imputed inside the sklearn Pipeline (fit on train folds only, no leakage)"
+  ],
+  "outliers_iqr": {
+    "age": 0,
+    "sex": 0,
+    "cp": 0,
+    "trestbps": 9,
+    "chol": 5,
+    "fbs": 45,
+    "restecg": 0,
+    "thalach": 1,
+    "exang": 0,
+    "oldpeak": 5,
+    "slope": 0,
+    "ca": 24,
+    "thal": 2
+  }
+}
